@@ -9,3 +9,4 @@ sv:
     restricted_replies:
       title: Begränsa svar
       for_category: Begränsa svar till ämnesskaparen, personalen och medlemmarna i dessa grupper
+      bypass_groups: Grupper som undantas från svarsbegränsningen
