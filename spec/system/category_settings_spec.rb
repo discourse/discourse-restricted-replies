@@ -15,20 +15,16 @@ RSpec.describe "Restricted Replies Category Settings" do
     sign_in(admin)
   end
 
-  context "when simplified category creation is enabled" do
-    before { SiteSetting.enable_simplified_category_creation = true }
+  it "can toggle restrict replies and select bypass groups via FormKit" do
+    category_page.visit_security(category)
 
-    it "can toggle restrict replies and select bypass groups via FormKit" do
-      category_page.visit_security(category)
+    form.field("custom_fields.restrict_replies").toggle
+    expect(page).to have_css("[data-name='custom_fields.restrict_replies_bypass_groups']")
 
-      form.field("custom_fields.restrict_replies").toggle
-      expect(page).to have_css("[data-name='custom_fields.restrict_replies_bypass_groups']")
+    banner.click_save
 
-      banner.click_save
-
-      expect(toasts).to have_success(I18n.t("js.saved"))
-      category.reload
-      expect(category.custom_fields["restrict_replies"]).to eq(true)
-    end
+    expect(toasts).to have_success(I18n.t("js.saved"))
+    category.reload
+    expect(category.custom_fields["restrict_replies"]).to eq(true)
   end
 end
