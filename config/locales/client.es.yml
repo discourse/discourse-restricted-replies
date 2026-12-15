@@ -9,3 +9,4 @@ es:
     restricted_replies:
       title: Restringir respuestas
       for_category: Restringir las respuestas al creador del tema, al personal y a los miembros de estos grupos
+      bypass_groups: Grupos exentos de las restricciones de respuesta
